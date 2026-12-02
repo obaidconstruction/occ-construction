@@ -493,6 +493,18 @@
         animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
     }
 
+  
+    /* Sticky navigation only: preserve the existing O.C.C. branding and layout */
+    .sticky-nav {
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      background: rgba(16,36,59,.97);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 4px 16px #0002;
+    }
+
   </style>
 </head>
 
@@ -535,15 +547,16 @@
     <button type="button" id="theme-dark" aria-label="Dark mode" aria-pressed="false">☾</button>
     <button type="button" id="theme-light" aria-label="Light mode" aria-pressed="true">☀</button>
   </div>
-  <nav>
-    <a href="#about">زموږ په اړه</a>
-    <a href="#services">خدمات</a>
-    <a href="#statistics">زموږ کاري احصایې</a>
-    <a href="#projects">زموږ د پروژو کتنه</a>
-    <a href="#contact">اړیکه</a>
-    <a href="#" id="language-toggle" aria-label="Switch website language">English</a>
-  </nav>
 </header>
+
+<nav class="sticky-nav">
+  <a href="#about">زموږ په اړه</a>
+  <a href="#services">خدمات</a>
+  <a href="#statistics">زموږ کاري احصایې</a>
+  <a href="#projects">زموږ د پروژو کتنه</a>
+  <a href="#contact">اړیکه</a>
+  <a href="#" id="language-toggle" aria-label="Switch website language">English</a>
+</nav>
 
 <main>
   <section class="hero">
