@@ -656,7 +656,46 @@
       .contact-card { padding: 21px; }
     }
 
-  </style>
+  
+    /* O.C.C hero: quick text entrance and a gentle brand-colour veil */
+    @keyframes occHeroTextIn {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes occHeroPhotoDrift {
+      from { background-position: center, center 46%, center; }
+      to { background-position: center, center 54%, center; }
+    }
+    .hero {
+      background-image:
+        linear-gradient(115deg, rgba(8,123,193,.22), rgba(22,139,84,.20)),
+        linear-gradient(115deg, rgba(8,25,44,.82), rgba(16,54,84,.62)),
+        url("https://images.unsplash.com/photo-1541888946425-d81bb19240f5?auto=format&fit=crop&w=2000&q=85"),
+        url("slab-project-wide.jpg");
+      background-position: center, center, center 48%, center;
+      animation: occHeroPhotoDrift 22s ease-in-out infinite alternate;
+    }
+    .hero .eyebrow,
+    .hero h2,
+    .hero h3,
+    .hero p,
+    .hero .buttons {
+      opacity: 0;
+      animation: occHeroTextIn .42s ease-out forwards;
+    }
+    .hero .eyebrow { animation-delay: .04s; }
+    .hero h2 { animation-delay: .12s; }
+    .hero h3 { animation-delay: .20s; }
+    .hero p { animation-delay: .28s; }
+    .hero .buttons { animation-delay: .36s; }
+    @media (prefers-reduced-motion: reduce) {
+      .hero { animation: none !important; }
+      .hero .eyebrow, .hero h2, .hero h3, .hero p, .hero .buttons {
+        opacity: 1 !important; animation: none !important; transform: none !important;
+      }
+    }
+
+</style>
 </head>
 
 <body>
