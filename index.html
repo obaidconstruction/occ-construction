@@ -720,36 +720,30 @@
     }
 
 
-    /* O.C.C service visuals: one relevant animated image per service */
+    /* O.C.C service visuals: original animated illustrations, independent of project photos */
     .service { overflow: hidden; }
     .service-visual {
       position: relative; height: 168px; margin: -25px -20px 20px;
-      overflow: hidden; isolation: isolate; background: #eaf2f8;
+      overflow: hidden; isolation: isolate; display: grid; place-items: center;
+      background: linear-gradient(135deg,#eaf4ee,#f4f8fb);
       border-radius: 14px 14px 10px 10px;
     }
     .service-visual::after {
       content: ""; position: absolute; inset: 0; pointer-events: none;
-      background: linear-gradient(115deg, transparent 25%, #ffffff55 48%, transparent 68%);
-      transform: translateX(-130%); animation: occServiceShine 5.8s ease-in-out infinite;
+      background: linear-gradient(115deg,transparent 25%,#ffffff70 48%,transparent 68%);
+      transform: translateX(-130%); animation: occServiceShine 6s ease-in-out infinite;
     }
-    .service-visual img {
-      display: block; width: 100%; height: 100%; object-fit: cover;
-      transform: scale(1.025); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease;
-    }
-    .service:hover .service-visual img { transform: scale(1.12); filter: saturate(1.08); }
-    .service-visual--build img { animation: occBuildDrift 9s ease-in-out infinite alternate; }
-    .service-visual--design img { animation: occDesignFloat 7s ease-in-out infinite alternate; }
-    .service-visual--supervision img { animation: occSupervisionPan 10s ease-in-out infinite alternate; }
-    .service-visual--renovation img { animation: occRenovationGlow 8s ease-in-out infinite alternate; }
+    .service-visual svg { width: 100%; height: 100%; display:block; }
+    .service-visual .float { transform-box: fill-box; transform-origin: center; animation: occFloat 3.8s ease-in-out infinite alternate; }
+    .service-visual .draw { stroke-dasharray: 260; stroke-dashoffset: 260; animation: occDraw 3.8s ease-in-out infinite alternate; }
+    .service-visual .pulse { transform-box: fill-box; transform-origin: center; animation: occPulse 2.8s ease-in-out infinite; }
+    .service-visual .sweep { animation: occSweep 4.5s ease-in-out infinite; }
     .service .number { position: relative; z-index: 1; }
-    @keyframes occServiceShine {
-      0%, 62% { transform: translateX(-130%); }
-      82%, 100% { transform: translateX(130%); }
-    }
-    @keyframes occBuildDrift { from { transform: scale(1.04) translateX(-1%); } to { transform: scale(1.12) translateX(1%); } }
-    @keyframes occDesignFloat { from { transform: scale(1.04) translateY(1%); } to { transform: scale(1.11) translateY(-1%); } }
-    @keyframes occSupervisionPan { from { transform: scale(1.05) translateX(1%); } to { transform: scale(1.12) translateX(-1%); } }
-    @keyframes occRenovationGlow { from { transform: scale(1.04); filter: brightness(.98); } to { transform: scale(1.11); filter: brightness(1.06); } }
+    @keyframes occServiceShine { 0%,60%{transform:translateX(-130%)} 82%,100%{transform:translateX(130%)} }
+    @keyframes occFloat { from{transform:translateY(3px)} to{transform:translateY(-5px)} }
+    @keyframes occDraw { from{stroke-dashoffset:260} to{stroke-dashoffset:0} }
+    @keyframes occPulse { 0%,100%{transform:scale(1);opacity:.75} 50%{transform:scale(1.12);opacity:1} }
+    @keyframes occSweep { 0%,100%{transform:translateX(-8px);opacity:.35} 50%{transform:translateX(8px);opacity:1} }
     @media (max-width: 520px) { .service-visual { height: 190px; } }
     @media (prefers-reduced-motion: reduce) {
       .service-visual::after, .service-visual img { animation: none !important; }
@@ -864,7 +858,7 @@
 
       <div class="services">
         <article class="service">
-          <div class="service-visual service-visual--build"><img src="slab-project-wide.jpg" alt="د ساختماني اعمار چارې" loading="lazy"></div>
+          <div class="service-visual service-visual--build" aria-hidden="true"><svg viewBox="0 0 360 168" role="img"><path d="M0 145H360" stroke="#b7cdbf" stroke-width="2"/><g class="float"><path d="M100 143V76h72v67M172 143V48h75v95" fill="#d7e8df" stroke="#168b54" stroke-width="3"/><path d="M115 92h16v18h-16zm30 0h16v18h-16zm42-25h17v18h-17zm31 0h17v18h-17z" fill="#fff" stroke="#168b54" stroke-width="2"/><path d="M88 48h174M117 48V27h132v21" fill="none" stroke="#10243b" stroke-width="4" stroke-linecap="round"/><path d="M180 27V12h55" fill="none" stroke="#168b54" stroke-width="4" stroke-linecap="round"/><path d="M225 12l10 0-5 8" fill="none" stroke="#168b54" stroke-width="3"/></g><path d="M75 143h210" stroke="#168b54" stroke-width="4" stroke-linecap="round"/><circle class="pulse" cx="275" cy="43" r="10" fill="#168b54" opacity=".18"/></svg></div>
           <span class="number">۰۱</span>
           <h3>بشپړه اعمار</h3>
           <p>
@@ -875,7 +869,7 @@
         </article>
 
         <article class="service">
-          <div class="service-visual service-visual--design"><img src="engineer-site.jpg" alt="د انجینرۍ او نقشې جوړونې کار" loading="lazy"></div>
+          <div class="service-visual service-visual--design" aria-hidden="true"><svg viewBox="0 0 360 168" role="img"><rect x="91" y="17" width="178" height="132" rx="8" fill="#fff" stroke="#168b54" stroke-width="3"/><g fill="none" stroke="#168b54" stroke-width="2.5"><path d="M112 127V45h65v82zm65-50h70v50h-70zm-65-32h65m-65 16h65m-65 16h65m-65 16h65m-65 16h65"/><path d="M112 45l65 82m0-82l-65 82" opacity=".2"/></g><g class="float"><path d="M211 22l28 28-8 8-28-28z" fill="#f2c94c" stroke="#10243b" stroke-width="2"/><path d="M203 30l-11 11 28 28 11-11" fill="#dce8f1" stroke="#10243b" stroke-width="2"/></g><path class="draw" d="M110 135h142" fill="none" stroke="#168b54" stroke-width="3" stroke-linecap="round"/></svg></div>
           <span class="number">۰۲</span>
           <h3>نقشه جوړونه</h3>
           <p>
@@ -885,7 +879,7 @@
         </article>
 
         <article class="service">
-          <div class="service-visual service-visual--supervision"><img src="site-worker.jpg" alt="د ساختماني پروژې مسلکي نظارت" loading="lazy"></div>
+          <div class="service-visual service-visual--supervision" aria-hidden="true"><svg viewBox="0 0 360 168" role="img"><rect x="125" y="29" width="110" height="119" rx="9" fill="#fff" stroke="#168b54" stroke-width="3"/><path d="M155 29v-9h50v9" fill="none" stroke="#10243b" stroke-width="4" stroke-linecap="round"/><g fill="none" stroke="#168b54" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><path d="M145 60l7 7 13-15m-20 38l7 7 13-15m-20 38l7 7 13-15"/></g><path d="M181 60h36m-36 30h36m-36 30h36" stroke="#9bb5a5" stroke-width="4" stroke-linecap="round"/><g class="float"><path d="M73 75q0-27 28-27t28 27v9H73z" fill="#f2c94c" stroke="#10243b" stroke-width="3"/><path d="M67 84h68" stroke="#168b54" stroke-width="7" stroke-linecap="round"/><path d="M88 85v12m26-12v12" stroke="#10243b" stroke-width="3"/></g><circle class="pulse" cx="267" cy="48" r="17" fill="#168b54" opacity=".18"/><path d="M259 48l6 6 11-13" fill="none" stroke="#168b54" stroke-width="4" stroke-linecap="round"/></svg></div>
           <span class="number">۰۳</span>
           <h3>بشپړه نظارت</h3>
           <p>
@@ -895,7 +889,7 @@
         </article>
 
         <article class="service">
-          <div class="service-visual service-visual--renovation"><img src="residential-project.jpg" alt="د ودانۍ بیا رغونه او عصري کول" loading="lazy"></div>
+          <div class="service-visual service-visual--renovation" aria-hidden="true"><svg viewBox="0 0 360 168" role="img"><path d="M93 143V58l87-37 87 37v85" fill="#fff" stroke="#168b54" stroke-width="3" stroke-linejoin="round"/><path d="M112 143V70h136v73" fill="#e4efe8" stroke="#10243b" stroke-width="2.5"/><path d="M163 143V96h34v47M126 84h25v24h-25zm83 0h25v24h-25z" fill="#fff" stroke="#168b54" stroke-width="2.5"/><g class="float"><path d="M267 29l22 22m-28-16l12-12 16 16-12 12z" fill="#f2c94c" stroke="#10243b" stroke-width="2.5"/><path d="M276 47l-22 22" stroke="#10243b" stroke-width="6" stroke-linecap="round"/></g><path class="draw" d="M82 146h196" fill="none" stroke="#168b54" stroke-width="4" stroke-linecap="round"/><circle class="pulse" cx="80" cy="37" r="9" fill="#168b54" opacity=".2"/></svg></div>
           <span class="number">۰۴</span>
           <h3>بیا رغونه</h3>
           <p>
