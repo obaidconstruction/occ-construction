@@ -719,7 +719,44 @@
       }
     }
 
-</style>
+
+    /* O.C.C service visuals: one relevant animated image per service */
+    .service { overflow: hidden; }
+    .service-visual {
+      position: relative; height: 168px; margin: -25px -20px 20px;
+      overflow: hidden; isolation: isolate; background: #eaf2f8;
+      border-radius: 14px 14px 10px 10px;
+    }
+    .service-visual::after {
+      content: ""; position: absolute; inset: 0; pointer-events: none;
+      background: linear-gradient(115deg, transparent 25%, #ffffff55 48%, transparent 68%);
+      transform: translateX(-130%); animation: occServiceShine 5.8s ease-in-out infinite;
+    }
+    .service-visual img {
+      display: block; width: 100%; height: 100%; object-fit: cover;
+      transform: scale(1.025); transition: transform .7s cubic-bezier(.2,.7,.2,1), filter .7s ease;
+    }
+    .service:hover .service-visual img { transform: scale(1.12); filter: saturate(1.08); }
+    .service-visual--build img { animation: occBuildDrift 9s ease-in-out infinite alternate; }
+    .service-visual--design img { animation: occDesignFloat 7s ease-in-out infinite alternate; }
+    .service-visual--supervision img { animation: occSupervisionPan 10s ease-in-out infinite alternate; }
+    .service-visual--renovation img { animation: occRenovationGlow 8s ease-in-out infinite alternate; }
+    .service .number { position: relative; z-index: 1; }
+    @keyframes occServiceShine {
+      0%, 62% { transform: translateX(-130%); }
+      82%, 100% { transform: translateX(130%); }
+    }
+    @keyframes occBuildDrift { from { transform: scale(1.04) translateX(-1%); } to { transform: scale(1.12) translateX(1%); } }
+    @keyframes occDesignFloat { from { transform: scale(1.04) translateY(1%); } to { transform: scale(1.11) translateY(-1%); } }
+    @keyframes occSupervisionPan { from { transform: scale(1.05) translateX(1%); } to { transform: scale(1.12) translateX(-1%); } }
+    @keyframes occRenovationGlow { from { transform: scale(1.04); filter: brightness(.98); } to { transform: scale(1.11); filter: brightness(1.06); } }
+    @media (max-width: 520px) { .service-visual { height: 190px; } }
+    @media (prefers-reduced-motion: reduce) {
+      .service-visual::after, .service-visual img { animation: none !important; }
+      .service-visual img { transition: none; }
+    }
+
+  </style>
 <link rel="icon" type="image/png" sizes="48x48" href="https://obaidconstruction.github.io/occ-construction/favicon-48.png?v=7">
 <link rel="shortcut icon" type="image/png" href="https://obaidconstruction.github.io/occ-construction/favicon-48.png?v=7">
 <link rel="apple-touch-icon" href="https://obaidconstruction.github.io/occ-construction/favicon-48.png?v=7">
@@ -827,6 +864,7 @@
 
       <div class="services">
         <article class="service">
+          <div class="service-visual service-visual--build"><img src="slab-project-wide.jpg" alt="د ساختماني اعمار چارې" loading="lazy"></div>
           <span class="number">۰۱</span>
           <h3>بشپړه اعمار</h3>
           <p>
@@ -837,6 +875,7 @@
         </article>
 
         <article class="service">
+          <div class="service-visual service-visual--design"><img src="engineer-site.jpg" alt="د انجینرۍ او نقشې جوړونې کار" loading="lazy"></div>
           <span class="number">۰۲</span>
           <h3>نقشه جوړونه</h3>
           <p>
@@ -846,6 +885,7 @@
         </article>
 
         <article class="service">
+          <div class="service-visual service-visual--supervision"><img src="site-worker.jpg" alt="د ساختماني پروژې مسلکي نظارت" loading="lazy"></div>
           <span class="number">۰۳</span>
           <h3>بشپړه نظارت</h3>
           <p>
@@ -855,6 +895,7 @@
         </article>
 
         <article class="service">
+          <div class="service-visual service-visual--renovation"><img src="residential-project.jpg" alt="د ودانۍ بیا رغونه او عصري کول" loading="lazy"></div>
           <span class="number">۰۴</span>
           <h3>بیا رغونه</h3>
           <p>
