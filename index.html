@@ -741,7 +741,13 @@
       0% { transform: scale(1) translate3d(-.5%, 0, 0); }
       100% { transform: scale(1.09) translate3d(.5%, -1%, 0); }
     }
-    .service .number { position: relative; z-index: 1; }
+    .service .number {
+      position: relative; z-index: 1;
+      margin-top: -10px;
+      margin-bottom: 2px;
+      transform: translateY(-4px);
+    }
+    .service h3 { margin-top: 6px; }
     @media (max-width: 520px) { .service-visual { height: 190px; } }
     @media (prefers-reduced-motion: reduce) {
       .service-visual img { animation: none !important; transform: none !important; }
